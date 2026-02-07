@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elegant Valentine Card</title>
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #fbe7f1, #efe6ff);
+    font-family: "Georgia", serif;
+}
+
+/* Card */
+.card {
+    width: min(90vw, 420px);
+    height: 340px; /* ⬅ increased height */
+    perspective: 1400px;
+    cursor: pointer;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1.8s cubic-bezier(.4,0,.2,1);
+}
+
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Faces */
+.card-front,
+.card-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 
+        0 20px 40px rgba(0,0,0,.2),
+        inset 0 0 0 1px rgba(255,255,255,.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Front */
+.card-front {
+    background: linear-gradient(135deg, #f7c1d9, #fce6d2);
+    color: #fff;
+}
+
+.card-front::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,.6);
+}
+
+/* Back */
+.card-back {
+    background: #fff;
+    color: #444;
+    transform: rotateY(180deg);
+    border: 2px solid #f7c1d9;
+    overflow: hidden;
+}
+
+/* Text */
+.title {
+    font-size: 26px;
+    margin-bottom: 12px;
+    text-shadow: 0 3px 8px rgba(0,0,0,.25);
+}
+
+.subtitle {
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.from {
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.message {
+    font-size: 15px;
+    line-height: 1.7;
+    font-style: italic;
+}
+
+/* Pages */
+.page {
+    position: absolute;
+    inset: 0;
+    padding: 28px;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.page.active {
+    display: flex;
+}
+
+/* Buttons */
+.nav, .top-nav, .third-nav {
+    background: none;
+    border: none;
+    color: #f7a1c4;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.nav:hover, .top-nav:hover, .third-nav:hover {
+    text-decoration: underline;
+}
+
+.top-nav, .third-nav {
+    align-self: flex-end;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+/* Hide audio */
+audio { display: none; }
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+    <div class="card-inner">
+
+        <!-- FRONT -->
+        <div class="card-front">
+            <div>
+                <div class="subtitle">With Love</div>
+                <div class="title">Happy Valentine’s Day</div>
+                <div class="from">Babiii ❤️</div>
+            </div>
+        </div>
+
+        <!-- BACK -->
+        <div class="card-back">
+
+            <!-- PAGE 1 -->
+            <div class="page page-1 active">
+                <button class="top-nav">Read more ↓</button>
+
+                <div class="message">
+                    Happy Valentine’s Day Babi. Imissyousomuch siguro rinding rindi ka
+                    na marinig to kasi lagi ko sinasabi sayo pero di ako titigil na
+                    sabihin to sayo hahaha miss na miss na kita babi hanggang ngayon
+                    umaasa paren ako na bumalik ka at matuloy paren natin kung ano
+                    meron saten dati. Wala paren nababago sa feelings ko sayo babi di
+                    natatapos ang araw na di ikaw pumapasok sa isip ko lagi ko pa nga
+                    ikaw napapanaginipan e, sana nga totoo nalang panaginip ko para
+                    lagi ko ikaw nakikita hahaha.
+                </div>
+
+                <button class="nav to2">Next →</button>
+            </div>
+
+            <!-- PAGE 2 -->
+            <div class="page page-2">
+                <button class="third-nav">Continue ↓</button>
+
+                <div class="message">
+                    Nagooverthink nga ako tuwing nakikita ko notes mo at story na minsan
+                    di ko alam kung inooverthink ko lang ako tunay na may nakikipagclose
+                    sayo alam ko naman wala ako karapatan pero wala ih love na love
+                    paren kita nagseselos ako ket di naman dapat hahaha iniisip ko
+                    nalang na "sana ayaw mo sakanila" hahaha ansama ko e no, gusto ko
+                    kasi saken lang ikaw ihh pede ba? hahaha
+                </div>
+
+                <div>
+                    <button class="nav back2">← Back</button>
+                    <button class="nav to3">Next →</button>
+                </div>
+            </div>
+
+            <!-- PAGE 3 -->
+            <div class="page page-3">
+                <div class="message">
+                    Sana ako nalang yung nakakapagbigay sayo ng foods lalo na pag pagod
+                    ikaw galing work kaso hanggang sana nalang ako for now sana soon
+                    totoo na. Sorry babi gustong gusto ko ikaw padalhan ng gift e
+                    naghahanap ako ng way kaso baka scam yung mga nakikita ko sa fb
+                    kaya hanggang dito lang nakayanan ko babi. Sana nagustuhan mo
+                    babi ingat ka palagi jan babi ko Iloveyousomuch ❤️
+                    <br><br>
+                    Happy Valentine’s Day ❤️
+                </div>
+
+                <button class="nav back3">← Back</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+const card = document.getElementById("card");
+const music = document.getElementById("bgMusic");
+let started = false;
+
+card.addEventListener("click", () => {
+    card.classList.toggle("flipped");
+    if (!started) {
+        music.volume = 0.25;
+        music.play();
+        started = true;
+    }
+});
+
+const p1 = document.querySelector(".page-1");
+const p2 = document.querySelector(".page-2");
+const p3 = document.querySelector(".page-3");
+
+const show = (a, b, c) => {
+    a.classList.add("active");
+    b.classList.remove("active");
+    c.classList.remove("active");
+};
+
+document.querySelector(".to2").onclick = e => {
+    e.stopPropagation();
+    show(p2, p1, p3);
+};
+
+document.querySelector(".to3").onclick = e => {
+    e.stopPropagation();
+    show(p3, p1, p2);
+};
+
+document.querySelector(".top-nav").onclick = e => {
+    e.stopPropagation();
+    show(p2, p1, p3);
+};
+
+document.querySelector(".third-nav").onclick = e => {
+    e.stopPropagation();
+    show(p3, p1, p2);
+};
+
+document.querySelector(".back2").onclick = e => {
+    e.stopPropagation();
+    show(p1, p2, p3);
+};
+
+document.querySelector(".back3").onclick = e => {
+    e.stopPropagation();
+    show(p2, p1, p3);
+};
+</script>
+
+</body>
+</html>
